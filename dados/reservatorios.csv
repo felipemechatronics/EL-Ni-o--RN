@@ -1,0 +1,13 @@
+reservatorio,municipio,capacidade_hm3,volume_pct,data_referencia,fonte
+Armando Ribeiro Gonçalves,Açu,2373.1,35.29,2026-11-09,ANA boletim PISF
+Oiticica,Jucurutu,683.4,66.13,2026-11-09,ANA boletim PISF
+Santa Cruz do Apodi,Apodi,599.7,66.02,2026-11-07,ANA boletim PISF
+Pau dos Ferros,Pau dos Ferros,54.8,45.47,2026-11-08,ANA boletim PISF
+Umari,Upanema,,55.05,2026-10-29/2026-11-02,ANA via Agora RN
+Itans,Caicó,,0,2026-10-29/2026-11-02,ANA via Agora RN
+Mundo Novo,Caicó,,0,2026-10-29/2026-11-02,ANA via Agora RN
+Passagem das Traíras,São José do Seridó,,0,2026-10-29/2026-11-02,ANA via Agora RN
+Dourado,Currais Novos,,0,2026-10-29/2026-11-02,ANA via Agora RN
+Esguicho,Ouro Branco,,3.76,2026-10-29/2026-11-02,ANA via Agora RN
+Sabugi,São João do Sabugi,,6.84,2026-10-29/2026-11-02,ANA via Agora RN
+Boqueirão de Parelhas,Parelhas,,6.52,2026-10-29/2026-11-02,ANA via Agora RN
