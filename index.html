@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: painel técnico de monitoramento, limpo e preciso; números primeiro, prosa curta.
+/* VOICE: painel técnico de monitoramento, claro, limpo e preciso; números primeiro, prosa curta.
    IDEA: console de sala de situação: mapa escuro sobre grade fina, leituras em painéis.
    PICTURE: o RN em azul-noite, com camadas de risco e água acesas por cima.
    COLOUR and TYPE: navy #0a2540, céu #8fd3ff, branco, sinal #ff5c8a; âmbar e vermelho só para seca. Hanken Grotesk 300/600.
@@ -16,71 +16,72 @@
 --bg:light-dark(#f5f8fb,#071827);--panel:light-dark(#ffffff,#0c2236);--ink:light-dark(#0a2540,#e6f1fa);--mute:light-dark(#5a6f84,#8da6bd);
 --line:light-dark(#e2e9f0,#173450);--line2:light-dark(#cfdbe6,#21456a);
 --navy:#0a2540;--deep:#061a2e;--sky:#8fd3ff;--pink:#ff5c8a;--amber:#f2a65a;--red:#ff5c4d;
---r0:#1f3f5e;--r1:#f2a65a;--r2:#ff5c4d;
---w0:#12304d;--w1:#1c4f78;--w2:#2b79a8;--w3:#53a9d8;--w4:#a9e0ff;
---acc:#ff5c8a;--dot:rgba(143,211,255,.5)}
+--r0:light-dark(#dfe7ef,#2a4560);--r1:#f4b26b;--r2:#ef5a4a;
+--w0:light-dark(#eef4f9,#173a5a);--w1:#c6dff0;--w2:#8cc0e3;--w3:#4596cf;--w4:#1a5f99;
+--map:light-dark(#f7fafc,#08192b);--grid:light-dark(rgba(10,37,64,.05),rgba(143,211,255,.05));--side:light-dark(#ffffff,#0b2238);--sline:light-dark(#e2e9f0,#1b3b5c);--sink:light-dark(#0a2540,#e6f1fa);--smute:light-dark(#5a6f84,#8fb0cc);--ctl:light-dark(#d5e0ea,#1d4064);
+--acc:#ff5c8a;--sky2:light-dark(#1f78c1,#8fd3ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.dark{background:var(--navy);color:#e6f1fa;--mute:#8fb0cc;--line:#1b3b5c;--panel:#0d2c4b}
-header.dark{background:radial-gradient(1200px 400px at 85% -10%,rgba(143,211,255,.14),transparent 60%),var(--navy);padding-bottom:28px}
+.dark{background:light-dark(#ffffff,var(--navy));color:var(--ink)}
+header.dark{background:radial-gradient(1100px 380px at 90% -20%,light-dark(rgba(143,211,255,.35),rgba(143,211,255,.12)),transparent 60%),light-dark(#ffffff,var(--navy));border-bottom:1px solid var(--line);padding-bottom:28px}
 .status{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:18px}
-.status .live{display:inline-flex;align-items:center;gap:8px;color:var(--sky);font-weight:600}
+.status .live{display:inline-flex;align-items:center;gap:8px;color:var(--sky2);font-weight:600}
 .status .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(255,92,138,.18)}
 h1{font-size:clamp(34px,4.8vw,52px);line-height:1.05;margin:0 0 10px;font-weight:300;letter-spacing:-.01em;text-wrap:balance}
 h1 b{font-weight:600}
-.sub{font-size:clamp(19px,2vw,23px);line-height:1.3;font-weight:600;margin:0 0 12px;color:var(--sky)}
+.sub{font-size:clamp(19px,2vw,23px);line-height:1.3;font-weight:600;margin:0 0 12px;color:var(--sky2)}
 h2{font-size:24px;line-height:1.2;margin:0 0 14px;font-weight:600;letter-spacing:-.005em}
 .lede{max-width:72ch;color:var(--mute);margin:0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:0;margin-top:28px;border-top:1px solid var(--line)}
 .kpi{padding:16px 18px 6px 0;border-right:1px solid var(--line);margin-right:18px}
 .kpi:last-child{border-right:0}
-.kpi b{display:block;font-size:clamp(30px,3.2vw,40px);line-height:1.05;font-weight:300;font-variant-numeric:tabular-nums;color:#fff}
-.kpi span{font-size:14px;color:#cfe3f3;display:block;margin-top:4px}
+.kpi b{display:block;font-size:clamp(30px,3.2vw,40px);line-height:1.05;font-weight:300;font-variant-numeric:tabular-nums;color:var(--ink)}
+.kpi span{font-size:14px;color:var(--ink);display:block;margin-top:4px}
 .kpi small{font-size:13px;color:var(--mute);display:block;line-height:1.4;margin-top:2px}
-section.console{background:linear-gradient(var(--navy),var(--deep));padding-top:8px}
-.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 310px;border:1px solid #1b3b5c;border-radius:14px;overflow:hidden;background:var(--deep)}
+section.console{background:var(--bg);padding-top:28px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 310px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--map);box-shadow:0 1px 2px rgba(10,37,64,.04),0 8px 24px rgba(10,37,64,.06)}
 .mapbox{position:relative;display:flex;align-items:center;min-height:min(660px,100%);background:
- linear-gradient(rgba(143,211,255,.05) 1px,transparent 1px) 0 0/32px 32px,
- linear-gradient(90deg,rgba(143,211,255,.05) 1px,transparent 1px) 0 0/32px 32px,#071a2e}
-.mapbox::after{content:"RN · 167 municípios · WGS84";position:absolute;left:14px;bottom:10px;font-size:12px;color:#5f7f9c}
+ linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px,
+ linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/32px 32px,var(--map)}
+.mapbox::after{content:"RN · 167 municípios · WGS84";position:absolute;left:14px;bottom:10px;font-size:12px;color:var(--mute)}
 #map{display:block;width:100%;height:auto}
-#map path.m{stroke:#0a2540;stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer}
+#map path.m{stroke:light-dark(#ffffff,#0a2540);stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer}
 #map path.m:hover,#map path.m.sel{stroke:var(--pink);stroke-width:2}
-#map .lbl{font-size:10px;fill:#d7e9f7;paint-order:stroke;stroke:rgba(7,26,46,.9);stroke-width:3px;pointer-events:none}
+#map .lbl{font-size:10px;fill:var(--ink);paint-order:stroke;stroke:light-dark(rgba(255,255,255,.9),rgba(7,26,46,.9));stroke-width:3px;pointer-events:none}
 #map g[id^=s_],#map #gr{pointer-events:none}
 #map .res circle{stroke-width:1.4;vector-effect:non-scaling-stroke}
-#map .res text{font-size:10.5px;font-weight:600;paint-order:stroke;stroke:#071a2e;stroke-width:3px;fill:#e6f1fa}
-aside{max-height:660px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2b5680 transparent;padding:18px;border-left:1px solid #1b3b5c;display:flex;flex-direction:column;gap:16px;background:#0b2238;color:#e6f1fa}
+#map .res text{font-size:10.5px;font-weight:600;paint-order:stroke;stroke:light-dark(#fff,#071a2e);stroke-width:3px;fill:var(--ink)}
+aside{max-height:660px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;padding:18px;border-left:1px solid var(--sline);display:flex;flex-direction:column;gap:16px;background:var(--side);color:var(--sink)}
 fieldset{border:0;margin:0;padding:0}
-legend{font-weight:600;font-size:13px;color:#8fb0cc;margin-bottom:8px}
+legend{font-weight:600;font-size:13px;color:var(--smute);margin-bottom:8px}
 .seg{display:grid;gap:6px}
-.seg label{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid #1d4064;border-radius:10px;font-size:14px;line-height:1.3;cursor:pointer;min-height:44px;transition:background .2s,border-color .2s}
-.seg label:has(input:checked){background:rgba(143,211,255,.1);border-color:var(--sky)}
+.seg label{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--ctl);border-radius:10px;font-size:14px;line-height:1.3;cursor:pointer;min-height:44px;transition:background .2s,border-color .2s}
+.seg label:has(input:checked){background:light-dark(#eef6fd,rgba(143,211,255,.1));border-color:var(--sky2)}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid #5f7f9c;flex:none}
-.seg label:has(input:checked)::before{border-color:var(--sky);background:var(--sky)}
+.seg label::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--smute);flex:none}
+.seg label:has(input:checked)::before{border-color:var(--sky2);background:var(--sky2)}
 .seg label:has(input:focus-visible){outline:2px solid var(--pink);outline-offset:2px}
 label.opt{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px;line-height:1.3;cursor:pointer;min-height:36px}
-label.opt input{appearance:none;width:30px;height:18px;border-radius:10px;background:#1d4064;position:relative;flex:none;margin:0;cursor:pointer;transition:background .2s}
-label.opt input::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#cfe3f3;transition:transform .2s}
+label.opt input{appearance:none;width:30px;height:18px;border-radius:10px;background:var(--ctl);position:relative;flex:none;margin:0;cursor:pointer;transition:background .2s}
+label.opt input::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s}
 label.opt input:checked{background:var(--pink)}
 label.opt input:checked::after{transform:translateX(12px);background:#fff}
 label.opt input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-.keys{display:grid;gap:5px;font-size:13px}aside .keys{color:#cfe3f3}
+.keys{display:grid;gap:5px;font-size:13px}aside .keys{color:var(--sink)}
 .keys div{display:flex;gap:8px;align-items:center}
 .sw{width:14px;height:10px;flex:none;border-radius:3px}
 .round{border-radius:50%;width:11px;height:11px}
-#tip{position:absolute;pointer-events:none;background:rgba(9,30,50,.92);backdrop-filter:blur(6px);color:#e6f1fa;border:1px solid #2b5680;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;max-width:250px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none;z-index:3}
-#tip b{font-size:14px;color:#fff}
-input[type=search]{width:100%;font:16px "Hanken Grotesk",sans-serif;padding:10px 12px;border:1px solid #1d4064;border-radius:10px;background:#071a2e;color:#e6f1fa;min-height:44px}
-input[type=search]::placeholder{color:#6f8ea9}
+#tip{position:absolute;pointer-events:none;background:light-dark(rgba(255,255,255,.95),rgba(9,30,50,.92));backdrop-filter:blur(6px);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;max-width:250px;box-shadow:0 10px 30px rgba(10,37,64,.16);display:none;z-index:3}
+#tip b{font-size:14px;color:var(--ink)}
+input[type=search]{width:100%;font:16px "Hanken Grotesk",sans-serif;padding:10px 12px;border:1px solid var(--ctl);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=search]::placeholder{color:var(--smute)}
 input:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
-#detail{font-size:14px;border-top:1px solid #1b3b5c;padding-top:12px;min-height:96px;color:#cfe3f3}
-#detail b{font-size:16px;color:#fff}
-aside .src{color:#8fb0cc}
+#detail{font-size:14px;border-top:1px solid var(--sline);padding-top:12px;min-height:96px;color:var(--sink)}
+#detail b{font-size:16px;color:var(--ink)}
+aside .src{color:var(--smute)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px}
 .cols p,.cols li{max-width:68ch}
 ul{padding-left:18px}li{margin-bottom:8px}li::marker{color:var(--pink)}
@@ -110,7 +111,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar i{height:8px;border-radius:4px;display:block}
 pre,.scroll{overflow-x:auto}
 @media(max-width:600px){.mapbox::after{display:none}#map .res text{display:none}.gloss dl{grid-template-columns:1fr}.gloss dd{margin-bottom:8px}.kpi{border-right:0;border-bottom:1px solid var(--line);margin-right:0}}
-@media(max-width:860px){.mapgrid{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid #1b3b5c;max-height:none}}
+@media(max-width:860px){.mapgrid{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--sline);max-height:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){#map path.m{transition:fill .35s}#map{animation:fade .8s ease both}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style>
@@ -149,12 +150,12 @@ pre,.scroll{overflow-x:auto}
 </fieldset>
 <div class="keys" id="keys2"></div>
 <fieldset><legend>Subcamadas: pontos d’água (SIAGAS)</legend>
-<label class="opt"><input type="checkbox" class="sub" data-g="t"><span><span class="sw round" style="display:inline-block;border:2px solid #8fd3ff;background:none"></span> Poços tubulares, total (11.100)</span></label>
-<label class="opt"><input type="checkbox" class="sub" data-g="o" checked><span><span class="sw round" style="display:inline-block;background:rgba(143,211,255,.7)"></span> Tubulares em operação (4.189)</span></label>
-<label class="opt"><input type="checkbox" class="sub" data-g="e"><span><span class="sw round" style="display:inline-block;background:#d9a066"></span> Escavados: amazonas, cacimba, ponteira (65)</span></label>
-<label class="opt"><input type="checkbox" class="sub" data-g="f"><span><span class="sw round" style="display:inline-block;background:#5fd39a"></span> Fontes naturais e nascentes (16)</span></label>
-<label class="opt"><input type="checkbox" class="sub" data-g="m"><span><span class="sw round" style="display:inline-block;background:#b58cff"></span> Poços de monitoramento (543)</span></label>
-<label class="opt"><input type="checkbox" class="sub" data-g="u"><span><span class="sw round" style="display:inline-block;background:#8aa0b4"></span> Sem tipo informado (659)</span></label>
+<label class="opt"><input type="checkbox" class="sub" data-g="t"><span><span class="sw round" style="display:inline-block;border:2px solid #1f78c1;background:none"></span> Poços tubulares, total (11.100)</span></label>
+<label class="opt"><input type="checkbox" class="sub" data-g="o" checked><span><span class="sw round" style="display:inline-block;background:rgba(31,120,193,.55)"></span> Tubulares em operação (4.189)</span></label>
+<label class="opt"><input type="checkbox" class="sub" data-g="e"><span><span class="sw round" style="display:inline-block;background:#b7793a"></span> Escavados: amazonas, cacimba, ponteira (65)</span></label>
+<label class="opt"><input type="checkbox" class="sub" data-g="f"><span><span class="sw round" style="display:inline-block;background:#2f9e6a"></span> Fontes naturais e nascentes (16)</span></label>
+<label class="opt"><input type="checkbox" class="sub" data-g="m"><span><span class="sw round" style="display:inline-block;background:#8a5cd6"></span> Poços de monitoramento (543)</span></label>
+<label class="opt"><input type="checkbox" class="sub" data-g="u"><span><span class="sw round" style="display:inline-block;background:#7d8fa1"></span> Sem tipo informado (659)</span></label>
 <div class="src">Anel azul = tubulares cadastrados; disco azul na mesma escala = os que estão em operação. Os demais tipos aparecem como pontos menores ao lado da sede, em escala própria.</div>
 </fieldset>
 <input type="search" id="q" placeholder="Buscar município…" aria-label="Buscar município" list="mun">
@@ -267,14 +268,14 @@ const maxT=Math.max(...F.map(f=>f.t));
 const sub={t:'',o:'',e:'',f:'',m:'',u:''};let lb='';
 const sm=n=>(2.2+Math.sqrt(n)*1.5).toFixed(1);
 F.forEach(f=>{const x=+px(f.cx),y=+py(f.cy);
- if(f.t) sub.t+=`<circle cx="${x}" cy="${y}" r="${(Math.sqrt(f.t/maxT)*26).toFixed(1)}" style="fill:none;stroke:#8fd3ff;stroke-width:1.3"/>`;
- if(f.o) sub.o+=`<circle cx="${x}" cy="${y}" r="${(Math.sqrt(f.o/maxT)*26).toFixed(1)}" style="fill:rgba(143,211,255,.5);stroke:#071a2e;stroke-width:.6"/>`;
- if(f.e) sub.e+=`<circle cx="${x-7}" cy="${y-5}" r="${sm(f.e)}" style="fill:#d9a066;stroke:#071a2e;stroke-width:.8"/>`;
- if(f.f) sub.f+=`<circle cx="${x+7}" cy="${y-5}" r="${sm(f.f)}" style="fill:#5fd39a;stroke:#071a2e;stroke-width:.8"/>`;
- if(f.m) sub.m+=`<circle cx="${x+6}" cy="${y+6}" r="${sm(f.m)}" style="fill:#b58cff;stroke:#071a2e;stroke-width:.8"/>`;
- if(f.u) sub.u+=`<circle cx="${x-6}" cy="${y+6}" r="${sm(f.u)}" style="fill:#8aa0b4;stroke:#071a2e;stroke-width:.8"/>`;
+ if(f.t) sub.t+=`<circle cx="${x}" cy="${y}" r="${(Math.sqrt(f.t/maxT)*26).toFixed(1)}" style="fill:none;stroke:#1f78c1;stroke-width:1.3"/>`;
+ if(f.o) sub.o+=`<circle cx="${x}" cy="${y}" r="${(Math.sqrt(f.o/maxT)*26).toFixed(1)}" style="fill:rgba(31,120,193,.68);stroke:#fff;stroke-width:.6"/>`;
+ if(f.e) sub.e+=`<circle cx="${x-7}" cy="${y-5}" r="${sm(f.e)}" style="fill:#b7793a;stroke:#fff;stroke-width:.8"/>`;
+ if(f.f) sub.f+=`<circle cx="${x+7}" cy="${y-5}" r="${sm(f.f)}" style="fill:#2f9e6a;stroke:#fff;stroke-width:.8"/>`;
+ if(f.m) sub.m+=`<circle cx="${x+6}" cy="${y+6}" r="${sm(f.m)}" style="fill:#8a5cd6;stroke:#fff;stroke-width:.8"/>`;
+ if(f.u) sub.u+=`<circle cx="${x-6}" cy="${y+6}" r="${sm(f.u)}" style="fill:#7d8fa1;stroke:#fff;stroke-width:.8"/>`;
  lb+=`<text class="lbl" x="${x}" y="${y}" text-anchor="middle">${esc(f.n)}</text>`;});
-const resC=p=>p<=0?'#071a2e':p<10?'#ff5c4d':p<40?'#f2a65a':'#8fd3ff';const resS=p=>p<=0?'#ff5c4d':'#071a2e';
+const resC=p=>p<=0?'#ffffff':p<10?'#ef5a4a':p<40?'#f4b26b':'#1f78c1';const resS=p=>p<=0?'#ef5a4a':'#ffffff';
 let rs='';
 RES.forEach(r=>{const f=F.find(m=>m.n===r.m);const x=+px(f.cx)+(r.dx||0),y=+py(f.cy)+(r.dy||0);const rad=r.cap?Math.max(6,Math.sqrt(r.cap)*0.5):6;
  rs+=`<g class="res" data-r="${esc(r.n)}"><circle cx="${x}" cy="${y}" r="${rad.toFixed(1)}" style="fill:${resC(r.p)};stroke:${resS(r.p)}"/>${r.lab?`<text x="${x+rad+3}" y="${y+4}">${esc(r.n)} ${r.p<=0?'seco':fmt(r.p)+'%'}</text>`:''}</g>`;});
@@ -282,14 +283,14 @@ svg.innerHTML=`<g id="gm">${g}</g>`+['t','o','e','f','m','u'].map(k=>`<g id="s_$
 const paths=[...svg.querySelectorAll('path.m')];
 const keys=document.getElementById('keys');
 function paint(m){const M=modes[m];paths.forEach(p=>p.style.fill=M.fill(F[p.dataset.i]));
- keys.innerHTML=(M.title?`<div style="font-weight:600;color:#8fb0cc">${M.title}</div>`:'')+M.keys.map(([c,t])=>`<div><span class="sw" style="background:var(${c})"></span>${t}</div>`).join('');}
+ keys.innerHTML=(M.title?`<div style="font-weight:600;color:var(--smute)">${M.title}</div>`:'')+M.keys.map(([c,t])=>`<div><span class="sw" style="background:var(${c})"></span>${t}</div>`).join('');}
 document.querySelectorAll('input[name=base]').forEach(r=>r.addEventListener('change',()=>paint(r.value)));
 paint('risk');
-document.getElementById('keys2').innerHTML=[['#8fd3ff','Reservatório ≥ 40%'],['#f2a65a','10% a 40%'],['#ff5c4d','abaixo de 10%'],['transparent','seco (anel vermelho)']].map(([c,t])=>`<div><span class="sw round" style="background:${c};${c==='transparent'?'border:2px solid #ff5c4d':''}"></span>${t}</div>`).join('')+'<div class="src">Tamanho proporcional à capacidade, quando informada.</div>';
+document.getElementById('keys2').innerHTML=[['#1f78c1','Reservatório ≥ 40%'],['#f4b26b','10% a 40%'],['#ef5a4a','abaixo de 10%'],['transparent','seco (anel vermelho)']].map(([c,t])=>`<div><span class="sw round" style="background:${c};${c==='transparent'?'border:2px solid #ef5a4a':''}"></span>${t}</div>`).join('')+'<div class="src">Tamanho proporcional à capacidade, quando informada.</div>';
 const tog=(id,gid)=>{const el=document.getElementById(id);const fn=()=>{document.getElementById(gid).style.display=el.checked?'':'none';document.getElementById('keys2').style.display=document.getElementById('oRes').checked?'':'none'};el.addEventListener('change',fn);fn();};
 tog('oRes','gr');tog('oLbl','gl');
 document.querySelectorAll('input.sub').forEach(c=>{const fn=()=>document.getElementById('s_'+c.dataset.g).style.display=c.checked?'':'none';c.addEventListener('change',fn);fn();});
-const SIT=[['Equipado',3811,'#2b79a8'],['Bombeando',378,'#2b79a8'],['Não instalado',1147,'#f2a65a'],['Parado',827,'#f2a65a'],['Obstruído',266,'#ff5c4d'],['Seco',204,'#ff5c4d'],['Abandonado',172,'#ff5c4d'],['Fechado',103,'#ff5c4d'],['Não utilizável',48,'#ff5c4d'],['Precário',6,'#ff5c4d'],['Colmatado',1,'#ff5c4d'],['Sem informação',4131,'#8aa0b4']];
+const SIT=[['Equipado',3811,'#1f78c1'],['Bombeando',378,'#1f78c1'],['Não instalado',1147,'#f4b26b'],['Parado',827,'#f4b26b'],['Obstruído',266,'#ef5a4a'],['Seco',204,'#ef5a4a'],['Abandonado',172,'#ef5a4a'],['Fechado',103,'#ef5a4a'],['Não utilizável',48,'#ef5a4a'],['Precário',6,'#ef5a4a'],['Colmatado',1,'#ef5a4a'],['Sem informação',4131,'#a5b4c3']];
 document.getElementById('sit').innerHTML=SIT.map(([n,v,c])=>`<div class="bar"><span>${n}</span><i style="background:${c};width:${(v/4131*100).toFixed(1)}%;min-width:2px"></i><span style="text-align:right;font-variant-numeric:tabular-nums">${v.toLocaleString('pt-BR')}</span></div>`).join('')+'<div class="src">Azul: em operação. Laranja: recuperável em tese. Vermelho: comprometido. SIAGAS, consulta de 01/12/2026.</div>';
 const stTxt=f=>f.k?'Alerta Caern + emergência':f.d?'Emergência (decreto)':'Fora do decreto';
 const stCol=f=>f.k?'--r2':f.d?'--r1':'--r0';
@@ -312,7 +313,7 @@ let filt='all',sk='w',sd=-1;
 const tb=document.querySelector('#tb tbody');
 function table(){let rows=F.filter(f=>filt==='all'||(filt==='k'&&f.k)||(filt==='d'&&f.d)||(filt==='v'&&f.v)||(filt==='o'&&!f.d));
  rows.sort((a,b)=>{const A=a[sk],B=b[sk];return (typeof A==='string'?A.localeCompare(B,'pt'):A-B)*sd;});
- tb.innerHTML=rows.map(f=>`<tr><td>${esc(f.n)}</td><td><span class="pill" style="--c:${f.k?'var(--r2)':f.d?'var(--r1)':'#8aa0b4'}">${stTxt(f)}</span></td><td class="n">${f.w.toLocaleString('pt-BR')}</td><td class="n">${f.t.toLocaleString('pt-BR')}</td><td class="n">${f.o.toLocaleString('pt-BR')}</td><td class="n">${f.t?Math.round(f.po)+'%':'–'}</td><td class="n">${fmt(f.od)}</td><td class="n">${f.a.toLocaleString('pt-BR')}</td></tr>`).join('');}
+ tb.innerHTML=rows.map(f=>`<tr><td>${esc(f.n)}</td><td><span class="pill" style="--c:${f.k?'var(--r2)':f.d?'var(--r1)':'#a5b4c3'}">${stTxt(f)}</span></td><td class="n">${f.w.toLocaleString('pt-BR')}</td><td class="n">${f.t.toLocaleString('pt-BR')}</td><td class="n">${f.o.toLocaleString('pt-BR')}</td><td class="n">${f.t?Math.round(f.po)+'%':'–'}</td><td class="n">${fmt(f.od)}</td><td class="n">${f.a.toLocaleString('pt-BR')}</td></tr>`).join('');}
 document.querySelectorAll('#flt button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));filt=b.dataset.f;table();}));
 document.querySelectorAll('#tb th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.s;if(sk===k)sd=-sd;else{sk=k;sd=k==='n'?1:-1;}table();}));
 document.querySelector('#flt [data-f=v]').textContent=`Vulnerabilidade alta (${F.filter(f=>f.v).length})`;
