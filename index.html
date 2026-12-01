@@ -5,83 +5,122 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monitoramento El Niño - RN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: boletim técnico de gestão de risco — sóbrio, direto, números com fonte.
-   IDEA: prancha de atlas hidrológico: o mapa é o documento, a legenda fica na margem.
-   PICTURE: o RN inteiro, 167 municípios, com camadas que se ligam e desligam.
-   COLOUR and TYPE: terra seca (ocre/ferrugem) contra água (azul profundo); Overpass.
-   LAYOUT: título curto, números-chave, mapa grande com painel de legenda, depois tabela e notas. */
+/* VOICE: painel técnico de monitoramento, limpo e preciso; números primeiro, prosa curta.
+   IDEA: console de sala de situação: mapa escuro sobre grade fina, leituras em painéis.
+   PICTURE: o RN em azul-noite, com camadas de risco e água acesas por cima.
+   COLOUR and TYPE: navy #0a2540, céu #8fd3ff, branco, sinal #ff5c8a; âmbar e vermelho só para seca. Hanken Grotesk 300/600.
+   LAYOUT: faixa escura com título e métricas, console do mapa, depois conteúdo claro em colunas. */
 :root{color-scheme:light dark;
---bg:light-dark(#fbfbf2,#0d1c24);--panel:light-dark(#ffffff,#13262f);--ink:light-dark(#13242e,#e8eef0);--mute:light-dark(#5b6a72,#9fb0b8);
---line:light-dark(#d9d6c6,#24404c);--sea:light-dark(#bfe3ee,#0f2f3c);
---r0:light-dark(#ece6d3,#2a3b40);--r1:light-dark(#e8a25a,#c27a35);--r2:light-dark(#a8441b,#e0683a);
---w0:light-dark(#f1f4f2,#1b2e36);--w1:light-dark(#cfe6ef,#1f4a5c);--w2:light-dark(#8cc4dc,#2a6f8a);--w3:light-dark(#3f8fbf,#3d96bd);--w4:light-dark(#145b8a,#7cc4e6);
---acc:#d6127e;--dot:light-dark(rgba(20,91,138,.55),rgba(124,196,230,.55));}
+--bg:light-dark(#f5f8fb,#071827);--panel:light-dark(#ffffff,#0c2236);--ink:light-dark(#0a2540,#e6f1fa);--mute:light-dark(#5a6f84,#8da6bd);
+--line:light-dark(#e2e9f0,#173450);--line2:light-dark(#cfdbe6,#21456a);
+--navy:#0a2540;--deep:#061a2e;--sky:#8fd3ff;--pink:#ff5c8a;--amber:#f2a65a;--red:#ff5c4d;
+--r0:#1f3f5e;--r1:#f2a65a;--r2:#ff5c4d;
+--w0:#12304d;--w1:#1c4f78;--w2:#2b79a8;--w3:#53a9d8;--w4:#a9e0ff;
+--acc:#ff5c8a;--dot:rgba(143,211,255,.5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 12px;font-weight:800;text-wrap:balance}
-h2{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:800}
-.lede{max-width:70ch;color:var(--mute);margin:0}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
-.kpi{background:var(--panel);padding:14px 16px}
-.kpi b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
-.kpi span{font-size:14px;color:var(--mute);display:block}
-.kpi small{font-size:13px;color:var(--mute)}
-.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;border:1px solid var(--line);background:var(--panel)}
-.mapbox{position:relative;background:var(--sea);display:flex;align-items:center}
+.dark{background:var(--navy);color:#e6f1fa;--mute:#8fb0cc;--line:#1b3b5c;--panel:#0d2c4b}
+header.dark{background:radial-gradient(1200px 400px at 85% -10%,rgba(143,211,255,.14),transparent 60%),var(--navy);padding-bottom:28px}
+.status{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:18px}
+.status .live{display:inline-flex;align-items:center;gap:8px;color:var(--sky);font-weight:600}
+.status .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(255,92,138,.18)}
+h1{font-size:clamp(34px,4.8vw,52px);line-height:1.05;margin:0 0 10px;font-weight:300;letter-spacing:-.01em;text-wrap:balance}
+h1 b{font-weight:600}
+.sub{font-size:clamp(19px,2vw,23px);line-height:1.3;font-weight:600;margin:0 0 12px;color:var(--sky)}
+h2{font-size:24px;line-height:1.2;margin:0 0 14px;font-weight:600;letter-spacing:-.005em}
+.lede{max-width:72ch;color:var(--mute);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:0;margin-top:28px;border-top:1px solid var(--line)}
+.kpi{padding:16px 18px 6px 0;border-right:1px solid var(--line);margin-right:18px}
+.kpi:last-child{border-right:0}
+.kpi b{display:block;font-size:clamp(30px,3.2vw,40px);line-height:1.05;font-weight:300;font-variant-numeric:tabular-nums;color:#fff}
+.kpi span{font-size:14px;color:#cfe3f3;display:block;margin-top:4px}
+.kpi small{font-size:13px;color:var(--mute);display:block;line-height:1.4;margin-top:2px}
+section.console{background:linear-gradient(var(--navy),var(--deep));padding-top:8px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 310px;border:1px solid #1b3b5c;border-radius:14px;overflow:hidden;background:var(--deep)}
+.mapbox{position:relative;display:flex;align-items:center;min-height:min(660px,100%);background:
+ linear-gradient(rgba(143,211,255,.05) 1px,transparent 1px) 0 0/32px 32px,
+ linear-gradient(90deg,rgba(143,211,255,.05) 1px,transparent 1px) 0 0/32px 32px,#071a2e}
+.mapbox::after{content:"RN · 167 municípios · WGS84";position:absolute;left:14px;bottom:10px;font-size:12px;color:#5f7f9c}
 #map{display:block;width:100%;height:auto}
-#map path.m{stroke:light-dark(#ffffff,#0d1c24);stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer}
-#map path.m:hover,#map path.m.sel{stroke:var(--acc);stroke-width:2}
-#map .lbl{font-size:10px;fill:var(--ink);paint-order:stroke;stroke:light-dark(rgba(255,255,255,.85),rgba(13,28,36,.85));stroke-width:3px;pointer-events:none}
+#map path.m{stroke:#0a2540;stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer}
+#map path.m:hover,#map path.m.sel{stroke:var(--pink);stroke-width:2}
+#map .lbl{font-size:10px;fill:#d7e9f7;paint-order:stroke;stroke:rgba(7,26,46,.9);stroke-width:3px;pointer-events:none}
 #map g[id^=s_],#map #gr{pointer-events:none}
-#map .res circle{stroke:#fff;stroke-width:1.4;vector-effect:non-scaling-stroke}
-#map .res text{font-size:10.5px;font-weight:600;paint-order:stroke;stroke:light-dark(#fff,#0d1c24);stroke-width:3px;fill:var(--ink)}
-aside{padding:16px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+#map .res circle{stroke-width:1.4;vector-effect:non-scaling-stroke}
+#map .res text{font-size:10.5px;font-weight:600;paint-order:stroke;stroke:#071a2e;stroke-width:3px;fill:#e6f1fa}
+aside{max-height:660px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2b5680 transparent;padding:18px;border-left:1px solid #1b3b5c;display:flex;flex-direction:column;gap:16px;background:#0b2238;color:#e6f1fa}
 fieldset{border:0;margin:0;padding:0}
-legend{font-weight:800;font-size:14px;margin-bottom:6px}
-label.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px;line-height:1.3;cursor:pointer;min-height:32px}
-label.opt input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--acc);flex:none}
-.keys{display:grid;gap:4px;font-size:13px}
+legend{font-weight:600;font-size:13px;color:#8fb0cc;margin-bottom:8px}
+.seg{display:grid;gap:6px}
+.seg label{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid #1d4064;border-radius:10px;font-size:14px;line-height:1.3;cursor:pointer;min-height:44px;transition:background .2s,border-color .2s}
+.seg label:has(input:checked){background:rgba(143,211,255,.1);border-color:var(--sky)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid #5f7f9c;flex:none}
+.seg label:has(input:checked)::before{border-color:var(--sky);background:var(--sky)}
+.seg label:has(input:focus-visible){outline:2px solid var(--pink);outline-offset:2px}
+label.opt{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px;line-height:1.3;cursor:pointer;min-height:36px}
+label.opt input{appearance:none;width:30px;height:18px;border-radius:10px;background:#1d4064;position:relative;flex:none;margin:0;cursor:pointer;transition:background .2s}
+label.opt input::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#cfe3f3;transition:transform .2s}
+label.opt input:checked{background:var(--pink)}
+label.opt input:checked::after{transform:translateX(12px);background:#fff}
+label.opt input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.keys{display:grid;gap:5px;font-size:13px}aside .keys{color:#cfe3f3}
 .keys div{display:flex;gap:8px;align-items:center}
-.sw{width:16px;height:12px;flex:none;border:1px solid var(--line)}
-.round{border-radius:50%}
-#tip{position:absolute;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:8px 10px;font-size:13px;line-height:1.35;max-width:240px;box-shadow:0 4px 14px rgba(0,0,0,.18);display:none;z-index:3}
-#tip b{font-size:14px}
-input[type=search]{width:100%;font:16px Overpass,sans-serif;padding:8px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
-input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#detail{font-size:14px;border-top:1px solid var(--line);padding-top:10px;min-height:96px}
-#detail b{font-size:16px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.sw{width:14px;height:10px;flex:none;border-radius:3px}
+.round{border-radius:50%;width:11px;height:11px}
+#tip{position:absolute;pointer-events:none;background:rgba(9,30,50,.92);backdrop-filter:blur(6px);color:#e6f1fa;border:1px solid #2b5680;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;max-width:250px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:none;z-index:3}
+#tip b{font-size:14px;color:#fff}
+input[type=search]{width:100%;font:16px "Hanken Grotesk",sans-serif;padding:10px 12px;border:1px solid #1d4064;border-radius:10px;background:#071a2e;color:#e6f1fa;min-height:44px}
+input[type=search]::placeholder{color:#6f8ea9}
+input:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+#detail{font-size:14px;border-top:1px solid #1b3b5c;padding-top:12px;min-height:96px;color:#cfe3f3}
+#detail b{font-size:16px;color:#fff}
+aside .src{color:#8fb0cc}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px}
 .cols p,.cols li{max-width:68ch}
-ul{padding-left:20px}
+ul{padding-left:18px}li{margin-bottom:8px}li::marker{color:var(--pink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
-th{font-weight:800;position:sticky;top:0;background:var(--panel);cursor:pointer;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute);position:sticky;top:0;background:var(--panel);cursor:pointer;white-space:nowrap;border-bottom:1px solid var(--line2)}
+th:hover{color:var(--ink)}
+tbody tr:hover td{background:light-dark(#f3f8fc,#10304d)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tbl{max-height:520px;overflow:auto;border:1px solid var(--line);background:var(--panel)}
-.pill{display:inline-block;padding:1px 8px;font-size:12px;border-radius:10px;white-space:nowrap}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-.filters button{font:14px Overpass,sans-serif;padding:8px 14px;min-height:40px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tbl{max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.filters button{font:14px "Hanken Grotesk",sans-serif;padding:8px 16px;min-height:40px;border:1px solid var(--line2);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-theme=dark] .filters button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .filters button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--navy)}}
 .src{font-size:13px;color:var(--mute)}
-.gloss{border:1px solid var(--line);background:var(--panel);padding:12px 16px;margin:0 0 14px}.gloss summary{font-weight:800;cursor:pointer;min-height:32px}.gloss dl{display:grid;grid-template-columns:minmax(150px,13em) minmax(0,1fr);gap:8px 18px;margin:10px 0}.gloss dt{font-weight:800}.gloss dd{margin:0;max-width:80ch;font-size:15px}@media(max-width:600px){.gloss dl{grid-template-columns:1fr}.gloss dd{margin-bottom:8px}}
 .src a{color:inherit}
+.gloss{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px 18px;margin:0 0 14px}
+.gloss summary{font-weight:600;cursor:pointer;min-height:32px;list-style-position:outside}
+.gloss dl{display:grid;grid-template-columns:minmax(150px,13em) minmax(0,1fr);gap:10px 22px;margin:12px 0}
+.gloss dt{font-weight:600}.gloss dd{margin:0;max-width:80ch;font-size:15px;color:var(--mute)}
+.gloss dd b{color:var(--ink);font-weight:600}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center}
+.bar i{height:8px;border-radius:4px;display:block}
 pre,.scroll{overflow-x:auto}
-@media(max-width:600px){#map .res text{display:none}}
-@media(max-width:860px){.mapgrid{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){.mapbox::after{display:none}#map .res text{display:none}.gloss dl{grid-template-columns:1fr}.gloss dd{margin-bottom:8px}.kpi{border-right:0;border-bottom:1px solid var(--line);margin-right:0}}
+@media(max-width:860px){.mapgrid{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid #1b3b5c;max-height:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:no-preference){#map path.m{transition:fill .35s}}
+@media(prefers-reduced-motion:no-preference){#map path.m{transition:fill .35s}#map{animation:fade .8s ease both}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="band"><div class="wrap">
-<h1>Monitoramento El Niño - RN</h1>
-<p style="font-size:clamp(19px,2.2vw,24px);line-height:1.25;font-weight:600;margin:0 0 12px;max-width:52ch">123 dos 167 municípios já em emergência por seca.</p>
+<header class="band dark"><div class="wrap">
+<div class="status"><span class="live">Monitoramento ativo</span><span>Atualizado em 01/12/2026</span><span>Fontes: ANA · SGB/SIAGAS · Caern · Inmet/Cemaden · Governo do RN</span></div>
+<h1>Monitoramento <b>El Niño</b> - RN</h1>
+<p class="sub">123 dos 167 municípios já em emergência por seca.</p>
 <p class="lede">Cruzamento do decreto estadual de emergência, dos alertas da Caern, dos reservatórios monitorados pela ANA e dos 12.383 pontos d’água cadastrados no SIAGAS (Serviço Geológico do Brasil). O maior risco do El Niño para o estado está na quadra chuvosa de fevereiro a maio de 2027. Situação em 1º de dezembro de 2026.</p>
 <div class="kpis">
 <div class="kpi"><b>123</b><span>municípios em emergência</span><small>Decreto 35.925, vigente desde 28/09/2026, por 180 dias</small></div>
@@ -93,15 +132,15 @@ pre,.scroll{overflow-x:auto}
 </div>
 </div></header>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<section class="band console"><div class="wrap">
 <div class="mapgrid">
 <div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Mapa dos municípios do Rio Grande do Norte com camadas de risco de seca e recursos hídricos"></svg><div id="tip"></div></div>
 <aside>
-<fieldset><legend>Camada de municípios</legend>
-<label class="opt"><input type="radio" name="base" value="risk" checked> Risco El Niño: emergência e alerta Caern</label>
-<label class="opt"><input type="radio" name="base" value="wells"> Todos os pontos d’água por 100 km²</label>
-<label class="opt"><input type="radio" name="base" value="op"> Poços tubulares em operação por 100 km²</label>
-<label class="opt"><input type="radio" name="base" value="vuln"> Vulnerabilidade combinada</label>
+<fieldset class="seg"><legend>Camada de municípios</legend>
+<label><input type="radio" name="base" value="risk" checked> Risco El Niño: emergência e alerta Caern</label>
+<label><input type="radio" name="base" value="wells"> Todos os pontos d’água por 100 km²</label>
+<label><input type="radio" name="base" value="op"> Poços tubulares em operação por 100 km²</label>
+<label><input type="radio" name="base" value="vuln"> Vulnerabilidade combinada</label>
 </fieldset>
 <div class="keys" id="keys"></div>
 <fieldset><legend>Sobreposições</legend>
@@ -110,12 +149,12 @@ pre,.scroll{overflow-x:auto}
 </fieldset>
 <div class="keys" id="keys2"></div>
 <fieldset><legend>Subcamadas: pontos d’água (SIAGAS)</legend>
-<label class="opt"><input type="checkbox" class="sub" data-g="t"><span><span class="sw round" style="display:inline-block;border:2px solid #145b8a;background:none;vertical-align:-2px"></span> Poços tubulares, total (11.100)</span></label>
-<label class="opt"><input type="checkbox" class="sub" data-g="o" checked><span><span class="sw round" style="display:inline-block;background:#2a7fb0;vertical-align:-2px"></span> Tubulares em operação (4.189)</span></label>
-<label class="opt"><input type="checkbox" class="sub" data-g="e"><span><span class="sw round" style="display:inline-block;background:#8a5a2b;vertical-align:-2px"></span> Escavados: amazonas, cacimba, ponteira (65)</span></label>
-<label class="opt"><input type="checkbox" class="sub" data-g="f"><span><span class="sw round" style="display:inline-block;background:#2e8b57;vertical-align:-2px"></span> Fontes naturais e nascentes (16)</span></label>
-<label class="opt"><input type="checkbox" class="sub" data-g="m"><span><span class="sw round" style="display:inline-block;background:#7b4fa0;vertical-align:-2px"></span> Poços de monitoramento (543)</span></label>
-<label class="opt"><input type="checkbox" class="sub" data-g="u"><span><span class="sw round" style="display:inline-block;background:#8b969c;vertical-align:-2px"></span> Sem tipo informado (659)</span></label>
+<label class="opt"><input type="checkbox" class="sub" data-g="t"><span><span class="sw round" style="display:inline-block;border:2px solid #8fd3ff;background:none"></span> Poços tubulares, total (11.100)</span></label>
+<label class="opt"><input type="checkbox" class="sub" data-g="o" checked><span><span class="sw round" style="display:inline-block;background:rgba(143,211,255,.7)"></span> Tubulares em operação (4.189)</span></label>
+<label class="opt"><input type="checkbox" class="sub" data-g="e"><span><span class="sw round" style="display:inline-block;background:#d9a066"></span> Escavados: amazonas, cacimba, ponteira (65)</span></label>
+<label class="opt"><input type="checkbox" class="sub" data-g="f"><span><span class="sw round" style="display:inline-block;background:#5fd39a"></span> Fontes naturais e nascentes (16)</span></label>
+<label class="opt"><input type="checkbox" class="sub" data-g="m"><span><span class="sw round" style="display:inline-block;background:#b58cff"></span> Poços de monitoramento (543)</span></label>
+<label class="opt"><input type="checkbox" class="sub" data-g="u"><span><span class="sw round" style="display:inline-block;background:#8aa0b4"></span> Sem tipo informado (659)</span></label>
 <div class="src">Anel azul = tubulares cadastrados; disco azul na mesma escala = os que estão em operação. Os demais tipos aparecem como pontos menores ao lado da sede, em escala própria.</div>
 </fieldset>
 <input type="search" id="q" placeholder="Buscar município…" aria-label="Buscar município" list="mun">
@@ -125,7 +164,7 @@ pre,.scroll{overflow-x:auto}
 </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap cols">
+<section class="band"><div class="wrap cols">
 <div>
 <h2>O que o El Niño muda para o RN</h2>
 <p>O evento 2026/27 já é classificado como muito forte. A NOAA projeta o pico entre novembro e janeiro, com índice RONI perto de 2,5 °C, e cerca de 60% de chance de ser o mais intenso desde 1950. A volta à neutralidade passa a ser o cenário mais provável só entre abril e junho de 2027 (61%).</p>
@@ -155,7 +194,7 @@ pre,.scroll{overflow-x:auto}
 </tbody></table></div>
 <h2 style="margin-top:28px">Situação dos 11.100 poços tubulares</h2>
 <div class="cols">
-<div id="sit" class="keys" style="font-size:14px;gap:6px"></div>
+<div id="sit" class="card" style="display:grid;gap:8px;font-size:14px"></div>
 <div>
 <p><b>Só 38% dos tubulares cadastrados estão registrados como em operação</b> (4.189: 3.811 equipados e 378 bombeando). Outros 1.147 foram perfurados e nunca receberam bomba, e 827 estão parados. Equipar ou recuperar poços que já existem é a resposta mais rápida e barata numa estiagem, desde que a vazão e a salinidade sejam conferidas antes.</p>
 <p>Em 4.131 poços a situação não foi informada, e a data da última visita varia muito. Por isso “em operação” é um piso: há poços funcionando que o cadastro não registra, e também poços registrados como equipados que podem ter parado depois da vistoria.</p>
@@ -228,30 +267,30 @@ const maxT=Math.max(...F.map(f=>f.t));
 const sub={t:'',o:'',e:'',f:'',m:'',u:''};let lb='';
 const sm=n=>(2.2+Math.sqrt(n)*1.5).toFixed(1);
 F.forEach(f=>{const x=+px(f.cx),y=+py(f.cy);
- if(f.t) sub.t+=`<circle cx="${x}" cy="${y}" r="${(Math.sqrt(f.t/maxT)*26).toFixed(1)}" style="fill:none;stroke:#145b8a;stroke-width:1.4"/>`;
- if(f.o) sub.o+=`<circle cx="${x}" cy="${y}" r="${(Math.sqrt(f.o/maxT)*26).toFixed(1)}" style="fill:rgba(42,127,176,.6);stroke:var(--bg);stroke-width:.6"/>`;
- if(f.e) sub.e+=`<circle cx="${x-7}" cy="${y-5}" r="${sm(f.e)}" style="fill:#8a5a2b;stroke:#fff;stroke-width:.6"/>`;
- if(f.f) sub.f+=`<circle cx="${x+7}" cy="${y-5}" r="${sm(f.f)}" style="fill:#2e8b57;stroke:#fff;stroke-width:.6"/>`;
- if(f.m) sub.m+=`<circle cx="${x+6}" cy="${y+6}" r="${sm(f.m)}" style="fill:#7b4fa0;stroke:#fff;stroke-width:.6"/>`;
- if(f.u) sub.u+=`<circle cx="${x-6}" cy="${y+6}" r="${sm(f.u)}" style="fill:#8b969c;stroke:#fff;stroke-width:.6"/>`;
+ if(f.t) sub.t+=`<circle cx="${x}" cy="${y}" r="${(Math.sqrt(f.t/maxT)*26).toFixed(1)}" style="fill:none;stroke:#8fd3ff;stroke-width:1.3"/>`;
+ if(f.o) sub.o+=`<circle cx="${x}" cy="${y}" r="${(Math.sqrt(f.o/maxT)*26).toFixed(1)}" style="fill:rgba(143,211,255,.5);stroke:#071a2e;stroke-width:.6"/>`;
+ if(f.e) sub.e+=`<circle cx="${x-7}" cy="${y-5}" r="${sm(f.e)}" style="fill:#d9a066;stroke:#071a2e;stroke-width:.8"/>`;
+ if(f.f) sub.f+=`<circle cx="${x+7}" cy="${y-5}" r="${sm(f.f)}" style="fill:#5fd39a;stroke:#071a2e;stroke-width:.8"/>`;
+ if(f.m) sub.m+=`<circle cx="${x+6}" cy="${y+6}" r="${sm(f.m)}" style="fill:#b58cff;stroke:#071a2e;stroke-width:.8"/>`;
+ if(f.u) sub.u+=`<circle cx="${x-6}" cy="${y+6}" r="${sm(f.u)}" style="fill:#8aa0b4;stroke:#071a2e;stroke-width:.8"/>`;
  lb+=`<text class="lbl" x="${x}" y="${y}" text-anchor="middle">${esc(f.n)}</text>`;});
-const resC=p=>p<=0?'#7a2a0c':p<10?'#c4501e':p<40?'#e8a25a':'#2a7fb0';
+const resC=p=>p<=0?'#071a2e':p<10?'#ff5c4d':p<40?'#f2a65a':'#8fd3ff';const resS=p=>p<=0?'#ff5c4d':'#071a2e';
 let rs='';
 RES.forEach(r=>{const f=F.find(m=>m.n===r.m);const x=+px(f.cx)+(r.dx||0),y=+py(f.cy)+(r.dy||0);const rad=r.cap?Math.max(6,Math.sqrt(r.cap)*0.5):6;
- rs+=`<g class="res" data-r="${esc(r.n)}"><circle cx="${x}" cy="${y}" r="${rad.toFixed(1)}" fill="${resC(r.p)}"/>${r.lab?`<text x="${x+rad+3}" y="${y+4}">${esc(r.n)} ${r.p<=0?'seco':fmt(r.p)+'%'}</text>`:''}</g>`;});
+ rs+=`<g class="res" data-r="${esc(r.n)}"><circle cx="${x}" cy="${y}" r="${rad.toFixed(1)}" style="fill:${resC(r.p)};stroke:${resS(r.p)}"/>${r.lab?`<text x="${x+rad+3}" y="${y+4}">${esc(r.n)} ${r.p<=0?'seco':fmt(r.p)+'%'}</text>`:''}</g>`;});
 svg.innerHTML=`<g id="gm">${g}</g>`+['t','o','e','f','m','u'].map(k=>`<g id="s_${k}" style="display:none">${sub[k]}</g>`).join('')+`<g id="gl" style="display:none">${lb}</g><g id="gr">${rs}</g>`;
 const paths=[...svg.querySelectorAll('path.m')];
 const keys=document.getElementById('keys');
 function paint(m){const M=modes[m];paths.forEach(p=>p.style.fill=M.fill(F[p.dataset.i]));
- keys.innerHTML=(M.title?`<div style="font-weight:600">${M.title}</div>`:'')+M.keys.map(([c,t])=>`<div><span class="sw" style="background:var(${c})"></span>${t}</div>`).join('');}
+ keys.innerHTML=(M.title?`<div style="font-weight:600;color:#8fb0cc">${M.title}</div>`:'')+M.keys.map(([c,t])=>`<div><span class="sw" style="background:var(${c})"></span>${t}</div>`).join('');}
 document.querySelectorAll('input[name=base]').forEach(r=>r.addEventListener('change',()=>paint(r.value)));
 paint('risk');
-document.getElementById('keys2').innerHTML=[['#2a7fb0','Reservatório ≥ 40%'],['#e8a25a','10% a 40%'],['#c4501e','abaixo de 10%'],['#7a2a0c','seco']].map(([c,t])=>`<div><span class="sw round" style="background:${c}"></span>${t}</div>`).join('')+'<div class="src">Tamanho proporcional à capacidade, quando informada.</div>';
+document.getElementById('keys2').innerHTML=[['#8fd3ff','Reservatório ≥ 40%'],['#f2a65a','10% a 40%'],['#ff5c4d','abaixo de 10%'],['transparent','seco (anel vermelho)']].map(([c,t])=>`<div><span class="sw round" style="background:${c};${c==='transparent'?'border:2px solid #ff5c4d':''}"></span>${t}</div>`).join('')+'<div class="src">Tamanho proporcional à capacidade, quando informada.</div>';
 const tog=(id,gid)=>{const el=document.getElementById(id);const fn=()=>{document.getElementById(gid).style.display=el.checked?'':'none';document.getElementById('keys2').style.display=document.getElementById('oRes').checked?'':'none'};el.addEventListener('change',fn);fn();};
 tog('oRes','gr');tog('oLbl','gl');
 document.querySelectorAll('input.sub').forEach(c=>{const fn=()=>document.getElementById('s_'+c.dataset.g).style.display=c.checked?'':'none';c.addEventListener('change',fn);fn();});
-const SIT=[['Equipado',3811,'#2a7fb0'],['Bombeando',378,'#2a7fb0'],['Não instalado',1147,'#e8a25a'],['Parado',827,'#e8a25a'],['Obstruído',266,'#c4501e'],['Seco',204,'#c4501e'],['Abandonado',172,'#c4501e'],['Fechado',103,'#c4501e'],['Não utilizável',48,'#c4501e'],['Precário',6,'#c4501e'],['Colmatado',1,'#c4501e'],['Sem informação',4131,'#8b969c']];
-document.getElementById('sit').innerHTML=SIT.map(([n,v,c])=>`<div style="display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:8px;align-items:center"><span>${n}</span><span style="height:12px;background:${c};width:${(v/4131*100).toFixed(1)}%;min-width:2px"></span><span style="text-align:right;font-variant-numeric:tabular-nums">${v.toLocaleString('pt-BR')}</span></div>`).join('')+'<div class="src">Azul: em operação. Laranja: recuperável em tese. Vermelho: comprometido. SIAGAS, consulta de 01/12/2026.</div>';
+const SIT=[['Equipado',3811,'#2b79a8'],['Bombeando',378,'#2b79a8'],['Não instalado',1147,'#f2a65a'],['Parado',827,'#f2a65a'],['Obstruído',266,'#ff5c4d'],['Seco',204,'#ff5c4d'],['Abandonado',172,'#ff5c4d'],['Fechado',103,'#ff5c4d'],['Não utilizável',48,'#ff5c4d'],['Precário',6,'#ff5c4d'],['Colmatado',1,'#ff5c4d'],['Sem informação',4131,'#8aa0b4']];
+document.getElementById('sit').innerHTML=SIT.map(([n,v,c])=>`<div class="bar"><span>${n}</span><i style="background:${c};width:${(v/4131*100).toFixed(1)}%;min-width:2px"></i><span style="text-align:right;font-variant-numeric:tabular-nums">${v.toLocaleString('pt-BR')}</span></div>`).join('')+'<div class="src">Azul: em operação. Laranja: recuperável em tese. Vermelho: comprometido. SIAGAS, consulta de 01/12/2026.</div>';
 const stTxt=f=>f.k?'Alerta Caern + emergência':f.d?'Emergência (decreto)':'Fora do decreto';
 const stCol=f=>f.k?'--r2':f.d?'--r1':'--r0';
 function info(f){const rr=RES.filter(r=>r.m===f.n);
@@ -273,7 +312,7 @@ let filt='all',sk='w',sd=-1;
 const tb=document.querySelector('#tb tbody');
 function table(){let rows=F.filter(f=>filt==='all'||(filt==='k'&&f.k)||(filt==='d'&&f.d)||(filt==='v'&&f.v)||(filt==='o'&&!f.d));
  rows.sort((a,b)=>{const A=a[sk],B=b[sk];return (typeof A==='string'?A.localeCompare(B,'pt'):A-B)*sd;});
- tb.innerHTML=rows.map(f=>`<tr><td>${esc(f.n)}</td><td><span class="pill" style="background:var(${stCol(f)});color:${f.k?'#fff':'inherit'}">${stTxt(f)}</span></td><td class="n">${f.w.toLocaleString('pt-BR')}</td><td class="n">${f.t.toLocaleString('pt-BR')}</td><td class="n">${f.o.toLocaleString('pt-BR')}</td><td class="n">${f.t?Math.round(f.po)+'%':'–'}</td><td class="n">${fmt(f.od)}</td><td class="n">${f.a.toLocaleString('pt-BR')}</td></tr>`).join('');}
+ tb.innerHTML=rows.map(f=>`<tr><td>${esc(f.n)}</td><td><span class="pill" style="--c:${f.k?'var(--r2)':f.d?'var(--r1)':'#8aa0b4'}">${stTxt(f)}</span></td><td class="n">${f.w.toLocaleString('pt-BR')}</td><td class="n">${f.t.toLocaleString('pt-BR')}</td><td class="n">${f.o.toLocaleString('pt-BR')}</td><td class="n">${f.t?Math.round(f.po)+'%':'–'}</td><td class="n">${fmt(f.od)}</td><td class="n">${f.a.toLocaleString('pt-BR')}</td></tr>`).join('');}
 document.querySelectorAll('#flt button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));filt=b.dataset.f;table();}));
 document.querySelectorAll('#tb th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.s;if(sk===k)sd=-sd;else{sk=k;sd=k==='n'?1:-1;}table();}));
 document.querySelector('#flt [data-f=v]').textContent=`Vulnerabilidade alta (${F.filter(f=>f.v).length})`;
