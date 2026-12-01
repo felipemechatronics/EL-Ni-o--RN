@@ -68,6 +68,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .filters button{font:14px Overpass,sans-serif;padding:8px 14px;min-height:40px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .src{font-size:13px;color:var(--mute)}
+.gloss{border:1px solid var(--line);background:var(--panel);padding:12px 16px;margin:0 0 14px}.gloss summary{font-weight:800;cursor:pointer;min-height:32px}.gloss dl{display:grid;grid-template-columns:minmax(150px,13em) minmax(0,1fr);gap:8px 18px;margin:10px 0}.gloss dt{font-weight:800}.gloss dd{margin:0;max-width:80ch;font-size:15px}@media(max-width:600px){.gloss dl{grid-template-columns:1fr}.gloss dd{margin-bottom:8px}}
 .src a{color:inherit}
 pre,.scroll{overflow-x:auto}
 @media(max-width:600px){#map .res text{display:none}}
@@ -171,7 +172,20 @@ pre,.scroll{overflow-x:auto}
 <button aria-pressed="false" data-f="v">Vulnerabilidade alta</button>
 <button aria-pressed="false" data-f="o">Fora do decreto (44)</button>
 </div>
-<div class="tbl"><table class="stack" id="tb"><thead><tr><th data-s="n">Município</th><th data-s="st">Situação</th><th class="n" data-s="w">Pontos d’água</th><th class="n" data-s="t">Tubulares</th><th class="n" data-s="o">Em operação</th><th class="n" data-s="po">% em operação</th><th class="n" data-s="od">Em operação/100 km²</th><th class="n" data-s="a">Área km²</th></tr></thead><tbody></tbody></table></div>
+<details class="gloss" open><summary>Legenda das colunas: o que significa cada dado</summary>
+<dl>
+<dt>Município</dt><dd>Nome oficial do IBGE. Na tabela de dados do repositório também vai o código IBGE de 7 dígitos.</dd>
+<dt>Situação</dt><dd><b>Alerta Caern + emergência</b>: está no Decreto estadual 35.925/2026 e entre os 9 municípios do Seridó em que a Caern projeta risco de colapso no abastecimento até o fim de 2026. <b>Emergência (decreto)</b>: está entre os 123 municípios do decreto de situação de emergência por seca, vigente desde 28/09/2026 por 180 dias. <b>Fora do decreto</b>: não consta do decreto; não quer dizer que esteja sem seca.</dd>
+<dt>Pontos d’água</dt><dd>Total de registros do SIAGAS (Serviço Geológico do Brasil) no município, somando todos os tipos: poços tubulares, escavados, fontes e nascentes, poços de monitoramento e registros sem tipo informado. Entram também os desativados. Unidade: número de registros. Consulta de 01/12/2026.</dd>
+<dt>Tubulares</dt><dd>Registros com natureza “POÇO TUBULAR”, ou seja, poços perfurados por sonda e revestidos, em qualquer situação: funcionando, parados, secos, abandonados ou nunca equipados. Unidade: número de poços.</dd>
+<dt>Em operação</dt><dd>Poços tubulares com situação “EQUIPADO” (com bomba instalada) ou “BOMBEANDO” na última vistoria registrada no SIAGAS. É um piso: em 4.131 tubulares do RN a situação não foi preenchida. Unidade: número de poços.</dd>
+<dt>% em operação</dt><dd>Em operação ÷ Tubulares × 100. Mostra que parte dos poços perfurados está apta a fornecer água segundo o cadastro. Aparece “–” quando o município não tem tubular cadastrado.</dd>
+<dt>Em operação/100 km²</dt><dd>Em operação ÷ Área × 100. Densidade de poços tubulares em operação a cada 100 km² de território, para comparar municípios de tamanhos diferentes. É a variável da camada de mapa “Poços tubulares em operação por 100 km²”.</dd>
+<dt>Área km²</dt><dd>Área do território municipal em quilômetros quadrados, calculada a partir do limite do IBGE simplificado para o mapa (tolerância de cerca de 400 m). Pode diferir em até 1 a 2% da área oficial do IBGE.</dd>
+</dl>
+<p class="src">Clique no nome de uma coluna para ordenar; passe o mouse sobre ele para ver a definição resumida. A camada “Todos os pontos d’água por 100 km²” usa Pontos d’água ÷ Área × 100.</p>
+</details>
+<div class="tbl"><table class="stack" id="tb"><thead><tr><th data-s="n" title="Nome oficial do município (IBGE)">Município</th><th data-s="st" title="Enquadramento no Decreto estadual 35.925/2026 e no alerta de colapso da Caern">Situação</th><th class="n" data-s="w" title="Todos os registros do SIAGAS no município, de qualquer tipo e situação">Pontos d’água</th><th class="n" data-s="t" title="Registros do SIAGAS com natureza = POÇO TUBULAR, em qualquer situação">Tubulares</th><th class="n" data-s="o" title="Poços tubulares com situação EQUIPADO ou BOMBEANDO no SIAGAS">Em operação</th><th class="n" data-s="po" title="Em operação ÷ Tubulares × 100">% em operação</th><th class="n" data-s="od" title="Em operação ÷ Área × 100: poços em operação a cada 100 km²">Em operação/100 km²</th><th class="n" data-s="a" title="Área territorial calculada a partir do limite municipal do IBGE simplificado">Área km²</th></tr></thead><tbody></tbody></table></div>
 <p class="src">“Vulnerabilidade alta”: município em emergência com menos de 15 pontos d’água cadastrados por 100 km², ou no alerta da Caern. Critério de triagem desta análise, não classificação oficial.</p>
 </div></section>
 

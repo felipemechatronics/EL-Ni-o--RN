@@ -50,6 +50,27 @@ O SIAGAS registra cada local de captação de água subterrânea como um "ponto 
 - `dados/reservatorios.csv`: os reservatórios exibidos no mapa, com volume, data e fonte.
 - `dados/siagas_situacao_tubulares_rn.csv`: os poços tubulares do RN por situação.
 
+### Dicionário de colunas: `dados/municipios.csv`
+
+| Coluna | Significado | Unidade |
+|---|---|---|
+| `cod_ibge` | Código IBGE do município, com 7 dígitos | código |
+| `municipio` | Nome oficial do IBGE | texto |
+| `decreto_emergencia_35925` | 1 se o município está no Decreto estadual 35.925/2026 (emergência por seca); 0 se não está | 0/1 |
+| `alerta_caern` | 1 se está entre os 9 municípios do Seridó com risco de colapso no abastecimento apontado pela Caern; 0 se não está | 0/1 |
+| `area_km2` | Área calculada a partir do limite do IBGE simplificado; pode diferir 1 a 2% da área oficial | km² |
+| `pontos_agua_siagas` | Total de registros do SIAGAS no município, de todos os tipos e situações | registros |
+| `tubulares` | Registros com natureza POÇO TUBULAR, em qualquer situação | poços |
+| `tubulares_em_operacao` | Tubulares com situação EQUIPADO ou BOMBEANDO (é um piso, porque muitos registros não informam a situação) | poços |
+| `escavados` | Soma de POÇO AMAZONAS, POÇO ESCAVADO (CACIMBA/CISTERNA) e POÇO PONTEIRA | poços |
+| `fontes_nascentes` | Soma de FONTE NATURAL e NASCENTE | pontos |
+| `monitoramento` | POÇO DE MONITORAMENTO (rede RIMAS e piezômetros); esses poços não abastecem | poços |
+| `sem_tipo` | Registros com a natureza do ponto vazia | registros |
+| `pontos_por_100km2` | pontos_agua_siagas ÷ area_km2 × 100 | por 100 km² |
+| `em_operacao_por_100km2` | tubulares_em_operacao ÷ area_km2 × 100 | por 100 km² |
+
+A coluna `% em operação` do painel é calculada como tubulares_em_operacao ÷ tubulares × 100.
+
 ## Limites
 
 - O SIAGAS não cobre todos os poços perfurados. A contagem indica a infraestrutura cadastrada, não a vazão nem a qualidade da água.
