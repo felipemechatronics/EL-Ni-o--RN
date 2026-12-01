@@ -110,4 +110,4 @@ A coluna `% em operação` do painel é calculada como tubulares_em_operacao ÷ 
 - MARÉ – Monitor de Antecipação e Resposta ao El Niño (monitorelnino.com.br).
 
 ---
-Análise: TOF Garden.
+Dados reunidos em 01/12/2026.
