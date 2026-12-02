@@ -26,6 +26,8 @@ Situação de referência: 1º de dezembro de 2026.
 
 ## Abas
 
+- **Panorama por região** (na aba Painel): indicadores somados por mesorregião, microrregião, região intermediária ou imediata.
+
 - **Painel:** mapa, números-chave, infraestrutura, reservatórios, qualidade da água, SIAGAS e tabela dos 167 municípios.
 - **Relatório por município:** escolha um município (ou clique nele no mapa e depois em "Ver relatório completo") para ver numa página emergência e risco, população, água subterrânea, reservatórios, abastecimento rural (com a lista de escolas públicas rurais), qualidade da água e a comparação com a média do RN. Dá para imprimir ou salvar em PDF e copiar um resumo em texto. Cada relatório tem link próprio: `#r-<código IBGE>`, por exemplo `#r-2403103` para Currais Novos.
 
@@ -43,7 +45,10 @@ O botão **Limpar mapa** deixa só os limites municipais e desliga todas as sobr
 - População rural (%).
 - Vulnerabilidade combinada: município em emergência com menos de 15 pontos d'água por 100 km², ou no alerta da Caern. É um critério de triagem desta análise, não uma classificação oficial.
 
+- Divisões regionais (IBGE): municípios coloridos por mesorregião, microrregião, região intermediária ou região imediata.
+
 **Sobreposições:**
+- Limites e nomes da divisão regional escolhida, sobre qualquer camada.
 - Adutoras e canais com o traçado real do Atlas Águas (ANA, 2021): 16 adutoras em operação e 12 planejadas no RN, mais o canal do Ramal do Apodi. O Eixo Norte pelo rio Piranhas-Açu segue esquemático.
 - Escolas públicas rurais em funcionamento (INEP 2022).
 - 69 reservatórios do Igarn (30/11/2026), com cor pelo volume (%) e tamanho pela capacidade; posição pelas coordenadas do SNIRH quando disponíveis.
@@ -93,6 +98,8 @@ O SIAGAS registra cada local de captação de água subterrânea como um "ponto 
 |---|---|---|
 | `cod_ibge` | Código IBGE do município, com 7 dígitos | código |
 | `municipio` | Nome oficial do IBGE | texto |
+| `mesorregiao`, `microrregiao` | Divisão regional clássica do IBGE (1989): 4 mesorregiões e 19 microrregiões | texto |
+| `regiao_intermediaria`, `regiao_imediata` | Divisão regional atual do IBGE (2017): 3 regiões intermediárias e 11 imediatas | texto |
 | `decreto_emergencia_35925` | 1 se o município está no Decreto estadual 35.925/2026 (emergência por seca); 0 se não está | 0/1 |
 | `alerta_caern` | 1 se está entre os 9 municípios do Seridó com risco de colapso no abastecimento apontado pela Caern; 0 se não está | 0/1 |
 | `area_km2` | Área calculada a partir do limite do IBGE simplificado; pode diferir 1 a 2% da área oficial | km² |
