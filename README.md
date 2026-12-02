@@ -24,7 +24,15 @@ Situação de referência: 1º de dezembro de 2026.
 | Municípios ligados a um sistema adutor integrado | 80 (Monsenhor Expedito 30, Alto Oeste 26, Projeto Seridó 24) | Caern, MIDR |
 | Municípios do alerta Caern na etapa do Projeto Seridó ainda sem obra | 7 de 9 | MIDR/Brasil 61 |
 
+## Abas
+
+- **Painel:** mapa, números-chave, infraestrutura, reservatórios, qualidade da água, SIAGAS e tabela dos 167 municípios.
+- **Relatório por município:** escolha um município (ou clique nele no mapa e depois em "Ver relatório completo") para ver numa página emergência e risco, população, água subterrânea, reservatórios, abastecimento rural (com a lista de escolas públicas rurais), qualidade da água e a comparação com a média do RN. Dá para imprimir ou salvar em PDF e copiar um resumo em texto. Cada relatório tem link próprio: `#r-<código IBGE>`, por exemplo `#r-2403103` para Currais Novos.
+
 ## Camadas do mapa
+
+O botão **Limpar mapa** deixa só os limites municipais e desliga todas as sobreposições; **Restaurar camadas** volta ao estado anterior. A camada "Mapa limpo" também pode ser escolhida na lista.
+
 
 **Municípios (fundo):**
 - Risco El Niño: alerta Caern, emergência pelo decreto ou fora do decreto.
