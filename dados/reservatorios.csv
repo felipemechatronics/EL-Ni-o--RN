@@ -1,13 +1,70 @@
-reservatorio,municipio,capacidade_hm3,volume_pct,data_referencia,fonte
-Armando Ribeiro Gonçalves,Açu,2373.1,35.29,2026-11-09,ANA boletim PISF
-Oiticica,Jucurutu,683.4,66.13,2026-11-09,ANA boletim PISF
-Santa Cruz do Apodi,Apodi,599.7,66.02,2026-11-07,ANA boletim PISF
-Pau dos Ferros,Pau dos Ferros,54.8,45.47,2026-11-08,ANA boletim PISF
-Umari,Upanema,,55.05,2026-10-29/2026-11-02,ANA via Agora RN
-Itans,Caicó,,0,2026-10-29/2026-11-02,ANA via Agora RN
-Mundo Novo,Caicó,,0,2026-10-29/2026-11-02,ANA via Agora RN
-Passagem das Traíras,São José do Seridó,,0,2026-10-29/2026-11-02,ANA via Agora RN
-Dourado,Currais Novos,,0,2026-10-29/2026-11-02,ANA via Agora RN
-Esguicho,Ouro Branco,,3.76,2026-10-29/2026-11-02,ANA via Agora RN
-Sabugi,São João do Sabugi,,6.84,2026-10-29/2026-11-02,ANA via Agora RN
-Boqueirão de Parelhas,Parelhas,,6.52,2026-10-29/2026-11-02,ANA via Agora RN
+reservatorio,municipio,capacidade_hm3,volume_hm3,volume_pct,data_referencia,volume_pct_fim_2015,lon,lat,fonte
+Armando Ribeiro Gonçalves,Açu,2373.1,824.3,34.73,30/11/2026,20.37,-36.886,-5.669,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Oiticica,Jucurutu,742.6,464.2,62.5,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Santa Cruz do Apodi,Apodi,599.7,386.3,64.41,30/11/2026,30.18,-37.8,-5.765,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Umari,Upanema,292.8,152.7,52.16,30/11/2026,18.66,-37.244,-5.698,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Poço Branco,Poço Branco,136.0,73.2,53.79,30/11/2026,16.78,-35.655,-5.633,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Tabatinga,Macaíba,89.8,10.0,11.17,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Boqueirão de Parelhas,Parelhas,84.8,4.9,5.75,30/11/2026,7.36,-36.629,-6.692,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Lagoa do Bonfim,Nísia Floresta,84.3,54.1,64.22,30/11/2026,56.67,-35.211,-6.038,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Mendubim,Açu,77.6,46.1,59.47,30/11/2026,13.53,-36.93,-5.649,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Itans,Caicó,75.9,0.2,0.23,30/11/2026,1.07,-37.067,-6.49,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Sabugi,São João do Sabugi,61.8,2.9,4.73,30/11/2026,4.62,-37.198,-6.646,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Pau dos Ferros,Pau dos Ferros,54.8,24.8,45.22,30/11/2026,,-38.192,-6.146,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Passagem das Traíras,São José do Seridó,49.7,0.0,0.03,30/11/2026,,-36.942,-6.514,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Marechal Dutra (Gargalheiras),Acari,44.4,11.8,26.66,30/11/2026,,-36.602,-6.425,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Trairi,Tangará,35.2,20.6,58.33,30/11/2026,3.89,-35.826,-6.253,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Esguicho,Ouro Branco,27.9,0.8,3.04,30/11/2026,,-36.955,-6.733,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Carnaúba,São João do Sabugi,25.7,7.1,27.61,30/11/2026,1.79,-37.149,-6.629,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Lucrécia,Lucrécia,24.8,9.2,36.98,30/11/2026,,-37.819,-6.118,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Cruzeta,Cruzeta,23.5,4.7,20.11,30/11/2026,,-36.797,-6.41,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Campo Grande,São Paulo do Potengi,23.1,19.0,82.09,30/11/2026,,-35.77,-5.892,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Rodeador,Umarizal,21.4,15.9,74.07,30/11/2026,9.39,-37.779,-6.053,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Japi II,São José do Campestre,20.6,8.8,42.56,30/11/2026,4.12,-35.795,-6.346,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Inharé,Santa Cruz,17.6,8.0,45.48,30/11/2026,6.14,-36.02,-6.195,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Boqueirão de Angicos,Afonso Bezerra,16.0,5.9,36.56,30/11/2026,2.43,-36.475,-5.572,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Pataxó,Ipanguaçu,15.0,2.3,15.43,30/11/2026,51.6,-36.832,-5.619,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Rio da Pedra,Santana do Matos,13.6,2.5,18.74,30/11/2026,5.29,-36.704,-5.976,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Marcelino Vieira,Marcelino Vieira,11.2,7.8,69.47,30/11/2026,1.69,-38.176,-6.329,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Lagoa de Boqueirão,Touros,11.1,10.1,91.38,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Lagoa de Extremoz,Extremoz,11.0,9.1,82.16,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Bonito II,São Miguel,10.9,4.0,37.2,30/11/2026,,-38.431,-6.216,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Dourado,Currais Novos,10.3,0.0,0.01,30/11/2026,,-36.509,-6.247,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Gangorra,Rafael Fernandes,10.0,6.5,64.67,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Apanha Peixe,Caraúbas,10.0,5.3,53.0,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Jesus Maria José,Tenente Ananias,9.6,0.0,0.5,30/11/2026,,-38.173,-6.474,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Riacho da Cruz II,Riacho da Cruz,9.6,7.4,76.54,30/11/2026,28.84,-37.94,-5.937,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Caldeirão de Parelhas,Parelhas,9.3,0.5,5.55,30/11/2026,,-36.69,-6.704,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Flechas,José da Penha,8.9,8.9,100.0,30/11/2026,2.23,-38.25,-6.304,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Santo Antônio de Caraúbas,Caraúbas,8.5,0.5,6.15,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Passagem,Rodolfo Fernandes,8.3,5.7,68.8,30/11/2026,1.57,-38.012,-5.851,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Beldroega,Paraú,8.1,4.4,54.07,30/11/2026,11.29,-37.073,-5.768,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Tourão,Patu,8.0,4.8,60.01,30/11/2026,1.13,-37.649,-6.018,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Zangarelhas,Jardim do Seridó,7.9,0.1,1.38,30/11/2026,,-36.753,-6.594,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Malhada Vermelha,Severiano Melo,7.5,4.1,54.14,30/11/2026,,-37.916,-5.784,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Alecrim,Santana do Matos,7.0,0.1,1.12,30/11/2026,,-36.658,-5.965,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Morcego,Campo Grande,6.7,3.9,57.58,30/11/2026,6.05,-37.346,-5.881,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Brejo,Olho d'Água do Borges,6.5,3.9,60.81,30/11/2026,,-37.721,-5.958,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Pilões,Pilões,5.9,1.0,16.52,30/11/2026,3.0,-38.038,-6.27,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Encanto,Encanto,5.2,3.7,72.02,30/11/2026,63.58,-38.317,-6.123,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Santa Cruz do Trairi,Santa Cruz,5.2,2.4,45.89,30/11/2026,,-36.03,-6.224,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+25 de Março,Pau dos Ferros,4.7,0.1,2.9,30/11/2026,,-38.217,-6.111,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Corredor,Antônio Martins,4.6,3.0,65.36,30/11/2026,,-37.953,-6.191,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Arapuá,José da Penha,4.3,4.3,100.0,30/11/2026,,-38.391,-6.394,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Novo Angicos,Angicos,4.2,2.6,60.76,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Riachão,Rodolfo Fernandes,4.1,2.9,70.9,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Lagoa de Pium,Nísia Floresta,4.1,4.1,100.0,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Curraes,Itaú,4.0,2.7,66.0,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Pinga,Cerro Corá,4.0,2.8,71.47,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Totoró,Currais Novos,3.9,0.1,2.31,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Tesoura,Francisco Dantas,3.9,2.4,61.48,30/11/2026,2.95,-38.124,-6.083,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Currais Novos,Currais Novos,3.8,0.3,7.03,30/11/2026,,-36.526,-6.269,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+São Gonçalo,São Francisco do Oeste,3.8,0.3,6.82,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Mundo Novo,Caicó,3.6,0.0,1.06,30/11/2026,,-37.069,-6.402,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Inspetoria,Umarizal,3.1,1.1,37.09,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Dinamarca,Serra Negra do Norte,2.7,0.8,28.3,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Sossego,Rodolfo Fernandes,2.4,1.5,65.08,30/11/2026,,-38.073,-5.794,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Antas,Paraná,2.3,1.4,60.01,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Lulu Pinto,Luís Gomes,1.7,0.3,17.95,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Riacho da Volta,Timbaúba dos Batistas,0.9,0.3,28.42,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA
+Lagoa do Jiqui,Parnamirim,0.4,0.4,100.0,30/11/2026,,,,Igarn 30/11/2026; coordenadas e 2015: SNIRH/ANA

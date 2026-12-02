@@ -14,7 +14,11 @@ Situação de referência: 1º de dezembro de 2026.
 | Municípios em risco de colapso no abastecimento | 9 (Seridó, mais de 63 mil pessoas) | Caern |
 | Municípios com zona rural na Operação Carro-Pipa | 77 | Governo do RN |
 | Território em seca | 86% | Monitor de Secas/ANA |
-| Volume dos reservatórios | 44,27% da capacidade; 4 açudes secos | ANA, 29/10 a 02/11/2026 |
+| Volume dos reservatórios | 43,17% da capacidade; 16 de 69 açudes abaixo de 10% e 4 abaixo de 1% | Igarn, 30/11/2026 |
+| População rural | 595 mil pessoas | IBGE, Censo 2022 |
+| Cisternas entregues | 57,6 mil até 2017 | MDS/Programa Cisternas |
+| Escolas públicas rurais em funcionamento | 885 | INEP, 2022 |
+| Mananciais super ou hipereutróficos | 32 de 57 pontos com coleta | Igarn, 2025 (classe recalculada) |
 | Pontos d'água cadastrados | 12.383 | SIAGAS/SGB, consulta de 01/12/2026 |
 | Poços tubulares | 11.100, sendo 4.189 em operação | SIAGAS/SGB |
 | Municípios ligados a um sistema adutor integrado | 80 (Monsenhor Expedito 30, Alto Oeste 26, Projeto Seridó 24) | Caern, MIDR |
@@ -27,11 +31,14 @@ Situação de referência: 1º de dezembro de 2026.
 - Todos os pontos d'água do SIAGAS por 100 km².
 - Poços tubulares em operação por 100 km².
 - Sistemas adutores: Monsenhor Expedito, Alto Oeste e Projeto Seridó, este separado por etapa (1ª etapa em obra, etapa seguinte sem obra, etapa não detalhada).
+- Cisternas por 1.000 moradores rurais (MDS até 2017 ÷ Censo 2022).
+- População rural (%).
 - Vulnerabilidade combinada: município em emergência com menos de 15 pontos d'água por 100 km², ou no alerta da Caern. É um critério de triagem desta análise, não uma classificação oficial.
 
 **Sobreposições:**
-- Transposição e adutoras, em traçado esquemático: Eixo Norte do PISF pelo rio Piranhas-Açu, Ramal do Apodi e Lagoa do Bonfim.
-- Reservatórios, com cor pelo volume (%) e tamanho pela capacidade, quando ela é informada.
+- Adutoras e canais com o traçado real do Atlas Águas (ANA, 2021): 16 adutoras em operação e 12 planejadas no RN, mais o canal do Ramal do Apodi. O Eixo Norte pelo rio Piranhas-Açu segue esquemático.
+- Escolas públicas rurais em funcionamento (INEP 2022).
+- 69 reservatórios do Igarn (30/11/2026), com cor pelo volume (%) e tamanho pela capacidade; posição pelas coordenadas do SNIRH quando disponíveis.
 - Subcamadas do SIAGAS: poços tubulares (total e em operação), escavados, fontes e nascentes, poços de monitoramento e pontos sem tipo informado.
 
 ## Infraestrutura hídrica
@@ -68,7 +75,8 @@ O SIAGAS registra cada local de captação de água subterrânea como um "ponto 
 ## Dados
 
 - `dados/municipios.csv`: os 167 municípios, com código IBGE, decreto, alerta Caern, área e contagens do SIAGAS por tipo.
-- `dados/reservatorios.csv`: os reservatórios exibidos no mapa, com volume, data e fonte.
+- `dados/reservatorios.csv`: os 69 reservatórios do Igarn, com capacidade, volume em 30/11/2026, volume no fim de 2015 (SNIRH) e coordenadas.
+- `dados/qualidade_agua_igarn.csv`: IQA e IET de 64 pontos de coleta, com as classes originais e as recalculadas.
 - `dados/siagas_situacao_tubulares_rn.csv`: os poços tubulares do RN por situação.
 
 ### Dicionário de colunas: `dados/municipios.csv`
@@ -89,9 +97,25 @@ O SIAGAS registra cada local de captação de água subterrânea como um "ponto 
 | `sem_tipo` | Registros com a natureza do ponto vazia | registros |
 | `pontos_por_100km2` | pontos_agua_siagas ÷ area_km2 × 100 | por 100 km² |
 | `em_operacao_por_100km2` | tubulares_em_operacao ÷ area_km2 × 100 | por 100 km² |
+| `pop_total_2022`, `pop_rural_2022`, `pct_rural` | População total e rural no Censo 2022 | pessoas / % |
+| `cisternas_ate_2017` | Cisternas entregues pelo Programa Cisternas até 2017, todos os tipos | cisternas |
+| `cisternas_por_mil_rurais` | cisternas_ate_2017 ÷ pop_rural_2022 × 1.000 | por mil moradores rurais |
+| `escolas_publicas_rurais_funcionando` | Escolas municipais, estaduais e federais na zona rural e em funcionamento (INEP 2022) | escolas |
+| `semiarido` | 1 se o município aparece como semiárido no arquivo de cisternas do MDS | 0/1 |
 | `sistema_adutor` | Sistema integrado que atende ou vai atender o município, segundo as fontes; vazio quando as fontes não o ligam a nenhum dos três sistemas mapeados | texto |
 
 A coluna `% em operação` do painel é calculada como tubulares_em_operacao ÷ tubulares × 100.
+
+## Dados da pasta "PA - El Nino"
+
+Os dados novos vieram de quatro arquivos .rar (Adutoras_2021_2024, Censo_Escolas_2022, Cisternas_2018 e Reservatorios_RN):
+
+- **Atlas Águas 2021 (ANA):** adutoras e canais do PISF. O status (Operando ou Planejado) é o de 2021; parte das adutoras planejadas, como as do Projeto Seridó, está hoje em obra.
+- **Catálogo de Escolas (INEP, 2022):** 2.997 escolas com coordenadas, das quais 885 são públicas, rurais e em funcionamento.
+- **Programa Cisternas (MDS):** total acumulado por município até 2017. As entregas posteriores (cerca de 2.300 entre 2023 e fev/2026) não estão no arquivo.
+- **Censo 2022 (IBGE):** população urbana e rural por município.
+- **Igarn:** volume de 69 reservatórios em 30/11/2026 e qualidade da água (IQA e IET) em 64 pontos. No arquivo original, as colunas de classe não batem com os valores, por isso o painel recalcula as classes com as faixas da CETESB (IQA) e de Lamparelli (IET).
+- **SNIRH/ANA:** posição de 54 reservatórios e volume no início e no fim de 2015. Os valores -100 e 9999 do arquivo foram tratados como sem dado.
 
 ## Limites
 
